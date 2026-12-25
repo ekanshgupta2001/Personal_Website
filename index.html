@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekansh Gupta</title>
+<meta name="claude:search" content="Personal portfolio website for Ekansh Gupta. Scrolling starts at a laptop on a desk by a rainy window at night, showing code from R-Tracker, lifts its keyboard off, moves across the circuit board inside beside case studies of R-Tracker, NutriView and MediDonate, drops through the processor, and comes out in a live 3D chain of five neural networks, one per side project (First Nations volunteering, stemBright, FTC Guide, FTC Master, Frontier), joined by one continuous bundle of fibres that carries a light through all of them. Includes a small network that reads digits you draw, a small knowledge-tracing demo, experience, awards and contact links.">
+<meta name="description" content="Ekansh Gupta builds robotics software, control systems and applications that people actually use.">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23131518' d='M7 7h18v18H7zM10 2h2v4h-2zm5 0h2v4h-2zm5 0h2v4h-2zM10 26h2v4h-2zm5 0h2v4h-2zm5 0h2v4h-2zM2 10h4v2H2zm0 5h4v2H2zm0 5h4v2H2zm24-10h4v2h-4zm0 5h4v2h-4zm0 5h4v2h-4z'/%3E%3Cpath fill='%23eec07a' d='M12 12h8v8h-8z'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="fonts/barlow-600.woff2" crossorigin>
+<style>
+/* Palette is sampled from the render: solder mask, silkscreen ink, gold lid, bare silicon. */
+@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:500;src:url(fonts/barlow-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-600.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--mask:#d3dadf;--ink:#131518;--soft:#3b4046;--gold:#7a5410;--ocean:#07547f;--crimson:#9c1230;--ever:#0f5138;--sea:#43b4f5;--rose:#ff5470;--leaf:#4fd39a;--line:#13151833;--night:#0b0a0c;--pale:#f1eeea;--dim:#c4bdb5;--gleam:#eec07a;--gut:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:0}
+body{margin:0;background:var(--mask);color:var(--ink);font:400 17px/1.55 Barlow,"DIN Alternate","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd,ul{margin:0}ul{padding:0;list-style:none}
+h1,h2{font-weight:600;letter-spacing:-.018em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(33px,3.9vw,62px)}h2{font-size:clamp(32px,3.7vw,54px)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:fixed;inset:0;height:100lvh;z-index:-1;background:#06080c;overflow:hidden}
+#c{transform-origin:58% 52%;will-change:transform}
+#stage img,#stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#tags{position:absolute;inset:0;overflow:hidden}
+#tags span{position:absolute;left:0;top:0;opacity:0;font-weight:500;font-size:15px;line-height:1.2;color:#dfe7ec;white-space:nowrap;text-shadow:0 0 8px #05080c,0 0 3px #05080c}
+#tags .skill{color:#fff}#tags .goal{font-size:19px;font-weight:600}#tags .c1{color:#ff8296}#tags .c2{color:#7cc9ff}#tags .c3{color:#74e0b0}
+#shade{position:absolute;inset:0;transition:opacity .5s;opacity:0;background:linear-gradient(90deg,#d3dadff7 0,#d3dadff5 34%,#d3dadf00 48%)}
+#shade.n{background:linear-gradient(90deg,#08090cf0 0,#08090cd0 27%,#08090c00 46%)}
+#shade.deep{background:linear-gradient(90deg,#08090cf8 0,#08090cf2 32%,#08090c00 47%)}
+#shade.r{background:linear-gradient(90deg,#e2dbdcf7 0,#e2dbdcf5 34%,#e2dbdc00 48%)}
+#shade.g{background:linear-gradient(90deg,#d2dfd9f7 0,#d2dfd9f5 34%,#d2dfd900 48%)}
+#shade.b{background:linear-gradient(90deg,#cbdde8f7 0,#cbdde8f5 34%,#cbdde800 48%)}
+#shade.on{opacity:1}
+#dusk{position:absolute;inset:0;transition:opacity .5s;opacity:0;background:linear-gradient(90deg,#0b0a0cf5 0,#0b0a0ce0 32%,#0b0a0c00 56%)}
+#dusk.on{opacity:1}#dusk.full{background:#0b0a0ce6}#dusk.thin{background:linear-gradient(90deg,#0b0a0cf0 0,#0b0a0cb0 32%,#0b0a0c00 42%)}
+.top{position:absolute;z-index:2;inset:0 0 auto;display:flex;gap:clamp(18px,3vw,40px);align-items:center;padding:14px var(--gut);font-weight:500}
+.top{color:var(--pale)}.top a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.top a:hover{text-decoration:underline}
+.top a:first-child{margin-right:auto;font-weight:600}
+</style>
+<div id="stage" aria-hidden="true">
+  <picture><source media="(max-aspect-ratio:1/1),(max-width:760px)" srcset="poster-tall.webp"><img id="poster" src="poster-wide.webp" alt="" fetchpriority="high"></picture>
+  <canvas id="c"></canvas><canvas id="net"></canvas><div id="shade"></div><div id="dusk"></div><div id="tags"></div>
+</div>
+<header class="top"><a href="#top">EG</a><a href="#work">Work</a><a href="#more">Network</a><a href="#contact">Contact</a></header>
+
+<style>
+section{position:relative;padding:16vh var(--gut)}
+main>section+section{margin-top:78vh}
+main>#work{margin-top:320vh}main>#fall{margin-top:70vh}main>#more{margin-top:115vh}main>.net+.net{margin-top:165vh}main>#more+#elders{margin-top:75vh}main>#mind{margin-top:210vh}
+.copy{width:min(35vw,500px)}
+#top{height:150vh;padding-top:clamp(92px,14vh,150px)}
+#top .copy{width:min(33vw,540px)}#top h1{font-size:clamp(46px,6.1vw,98px);line-height:.94;letter-spacing:-.03em}#top .lead{font-size:clamp(21px,1.9vw,29px)!important;line-height:1.25!important;font-weight:500;text-wrap:balance}#about .copy{width:min(32vw,480px)}
+#top p{max-width:56ch;margin-top:20px;font-size:clamp(17px,1.35vw,20px);line-height:1.5}
+@media (min-aspect-ratio:1/1) and (min-width:761px){#top p:not(.lead){max-width:min(26.5vw,430px)}}
+#about p+p{margin-top:1.1em}
+#about h2{margin-bottom:.6em}
+</style>
+<main>
+<section id="top" class="night" data-f="-150 -132" data-key="-148" data-shade="n">
+  <div class="copy">
+    <h1>Ekansh Gupta</h1>
+    <p class="lead">I build the structures that turn raw access into capability.</p>
+    <p>Robotics software, control systems, and applications that people actually use. Most of what I make exists so that someone else can do a thing they couldn’t do the day before.</p>
+  </div>
+</section>
+
+<section id="about" class="night" data-late data-f="-93 -83" data-key="-88" data-shade="n deep">
+  <div class="copy">
+    <h2>The robot either moves or it doesn’t</h2>
+    <p>I started programming in Grade 5 and got serious about it through competitive robotics, where the feedback loop is brutally short: your code either moves the machine correctly in the seconds you have, or it doesn’t. That taught me more about writing software than any tutorial did.</p>
+    <p>I’m a student at Rundle College in Calgary. I’m Lead Programmer and Technical Captain for FTC Team 25702, I teach younger students through stemBright, and I co-founded MediDonate, a non-profit exchange for medical equipment.</p>
+    <p>I keep finding places where people have access to something, like a robot, a curriculum or a piece of equipment, but no structure that lets them use it. Then I build the structure.</p>
+  </div>
+</section>
+
+<style>
+.case .copy>p{font-size:clamp(18px,1.4vw,21px);line-height:1.45;margin-top:16px}
+.case h2{font-size:clamp(40px,5vw,72px)}
+.fact{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:14px;font-weight:500;color:var(--soft)}
+.fact b{color:var(--c);font-weight:600}
+.case h2{color:var(--c)}.case .links a{color:var(--c)}
+#work{--c:var(--crimson);--tint:#e2dbdc}#nutriview{--c:var(--ever);--tint:#d2dfd9}#medidonate{--c:var(--ocean);--tint:#cbdde8}
+.case dl{margin-top:34px;border-top:5px solid var(--c)}
+.case dl div{padding:18px 0;border-bottom:1px solid var(--line)}
+.case dt{font-weight:600;font-size:18px;margin-bottom:3px}
+.links{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:14px}
+.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+</style>
+<section id="work" class="case" data-f="52 76" data-key="60" data-shade="r">
+  <div class="copy">
+    <h2>R-Tracker</h2>
+    <p>A practice platform for FTC robotics teams: a programming curriculum, an autonomous path planner and a 3D driver view in one place.</p>
+    <div class="fact"><b>In use by my robotics program</b><span>JavaScript, Three.js, Playwright</span></div>
+    <dl>
+      <div><dt>The problem</dt><dd>Every season, rookie programmers on our team relearned the same things from scratch, and autonomous paths were planned on paper before anyone found out they didn’t fit the field. Two separate frustrations with one root cause: no shared structure.</dd></div>
+      <div><dt>What I decided</dt><dd>Put the lessons, the planner and the driving practice in one tool, with a 3D view of the field so a path can be checked before it touches a robot.</dd></div>
+      <div><dt>Where it stands</dt><dd>Members of my program use it now. Progress stays on the student’s own device, and the page’s security policy blocks outgoing connections altogether.</dd></div>
+    </dl>
+    <div class="links"><a href="https://github.com/ekanshgupta2001/R-Tracker-Revamp">R-Tracker on GitHub</a></div>
+  </div>
+</section>
+
+<section id="nutriview" class="case" data-f="96 120" data-key="106" data-shade="g">
+  <div class="copy">
+    <h2>NutriView</h2>
+    <p>A nutrition tracking app for people who want to log what they eat without fighting the interface to do it.</p>
+    <div class="fact"><b>130 users at its peak</b><span>Flutter, Firebase, OpenFoodFacts</span></div>
+    <dl>
+      <div><dt>The problem</dt><dd>Manual food logging is a big reason people give up on nutrition tracking. The friction isn’t the concept. It’s the twenty taps.</dd></div>
+      <div><dt>What I decided</dt><dd>Cut the friction with barcode scanning against the OpenFoodFacts database, so logging a packaged item takes one action instead of a search.</dd></div>
+      <div><dt>Where it stands</dt><dd>Running on the stable logging path while I rebuild scanning with explicit unit conversion and a validation step.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="medidonate" class="case" data-f="140 162" data-key="150" data-shade="b">
+  <div class="copy">
+    <h2>MediDonate</h2>
+    <p>A non-profit exchange that gets unused medical equipment to people who need it, at no cost to them.</p>
+    <div class="fact"><b>About $50,000 of equipment exchanged</b><span>Mobile app and website</span></div>
+    <dl>
+      <div><dt>The problem</dt><dd>People were leaving a Calgary medical supply store without the walkers, wheelchairs and hospital beds they came for, because they couldn’t afford them. Families kept contacting the same store to give theirs away. There was enough equipment. Nothing connected it to the people who needed it.</dd></div>
+      <div><dt>What I did</dt><dd>I’m the technical lead: I built the app and the website. My cousin, now a medical student, had seen the problem first-hand while working at that store.</dd></div>
+      <div><dt>Where it stands</dt><dd>About $50,000 of equipment has changed hands. In 2026 it received a City of Calgary Accessibility Award for mobility and transportation access.</dd></div>
+    </dl>
+    <div class="links"><a href="https://medidonate.ca">medidonate.ca</a></div>
+  </div>
+</section>
+
+<style>
+.night{color:var(--pale)}
+.net .copy>p{margin-top:16px}
+.net h2{font-size:clamp(30px,3.1vw,46px)}
+#more h2{font-size:clamp(34px,4.2vw,62px)}#more .copy,#contact .copy{width:min(31vw,470px)}#more .copy>p{font-size:clamp(18px,1.4vw,21px);line-height:1.45}
+.net .feeds{color:var(--dim)}.net .feeds b{font-weight:600;color:var(--c)}.net .feeds b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin:0 7px 0 3px}
+.net .links{margin-top:4px}@font-face{font-family:Name;src:url(fonts/name.woff2) format("woff2");font-display:swap}.name{font-family:Name,"Noto Sans","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;font-size:.93em}
+.net{min-height:150vh}.net .copy{position:sticky;top:16vh}
+#lab{margin-top:30px;padding-top:22px;border-top:1.5px solid var(--gleam)}
+#lab h3{font-size:20px;font-weight:600;line-height:1.3}
+#lab output{display:block;font-size:clamp(60px,7vw,104px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--gleam);margin:14px 0 4px}
+#lab svg{display:block;width:100%;height:150px;margin:12px 0 16px;overflow:visible}
+#lab svg text{font:500 14px Barlow,sans-serif;fill:var(--dim)}
+.keys{display:flex;flex-wrap:wrap;gap:10px}
+button{font:600 17px/1 Barlow,sans-serif;min-height:48px;padding:0 20px;border-radius:4px;border:1.5px solid var(--pale);background:none;color:inherit;cursor:pointer}
+button:hover{background:var(--pale);color:var(--night)}
+button.first{background:var(--gleam);border-color:var(--gleam);color:var(--night)}
+button.first:hover{background:var(--pale);border-color:var(--pale)}
+#say{margin-top:14px;color:var(--dim);min-height:3.1em}
+</style>
+<div id="fall" data-f="196 296" data-key="250" aria-hidden="true"></div>
+
+<section id="more" class="net night" data-f="316 328" data-key="324" data-dusk>
+  <div class="copy">
+    <h2>Behind the Big 3</h2>
+    <p>Stay with one light long enough and the copper turns into software. A mini synopsis of some of my other projects</p>
+  </div>
+</section>
+
+<section id="elders" class="net night" data-f="340 352" data-key="349" data-dusk style="--c:var(--gleam)">
+  <div class="copy">
+    <h2>First Nations volunteering</h2>
+    <p>I volunteered at the <span class="name">Skwlāx te Secwepemcúl̓ecw</span> reserve, teaching more than 15 elders to use technology, starting with what a computer is and what it can do for them.</p>
+  </div>
+</section>
+
+<section id="stembright" class="net night" data-f="372 384" data-key="381" data-dusk style="--c:var(--rose)">
+  <div class="copy">
+    <h2>stemBright</h2>
+    <p>A program I run with a friend. We teach robotics, FLL and Scratch to more than 20 younger students.</p>
+  </div>
+</section>
+
+<section id="ftcguide" class="net night" data-f="406 414" data-key="413" data-dusk style="--c:var(--sea)">
+  <div class="copy">
+    <h2>FTC Guide</h2>
+    <p>Our team’s robot code, written so the next programmer can read it. Eight short lessons run from how an OpMode works to control theory and diagnostics, and each one points at real files in the repository.</p>
+    <div class="links"><a href="https://github.com/ekanshgupta2001/FTC_Guide">FTC Guide on GitHub</a></div>
+  </div>
+</section>
+
+<section id="ftcmaster" class="net night" data-f="436 448" data-key="445" data-dusk style="--c:var(--leaf)">
+  <div class="copy">
+    <h2>FTC Master</h2>
+    <p>A scouting and analytics web app for FTC teams. Its match predictor takes four numbers, how far apart two alliances are in total, autonomous, driver-controlled and endgame scoring, and returns who is likely to win.</p>
+    <p>It’s a shared project, and I’m working on moving it to the 2026–27 season.</p>
+  </div>
+</section>
+
+<section id="model" class="net night" data-f="468 486" data-key="482" data-dusk style="--c:var(--pale)">
+  <div class="copy">
+    <h2>Frontier</h2>
+    <p>Built with a friend for VoltHacks: a contest math app that maps number theory as 35 linked concepts and finds where a student should start. The network here is that map.</p>
+    <p>Like R-Tracker, it estimates what a student actually knows. You can’t observe that directly: people guess right and slip up. So each answer is evidence, and a model called Bayesian knowledge tracing weighs it. Frontier’s version was fitted by gradient descent, and on 200 synthetic students it recovered the true slip and guess rates to within about 0.03.</p>
+    <p>This is the layer I want to work at. I’m learning PyTorch and ML pipelines now, because I’d rather build models I can take apart than only call the ones I can’t.</p>
+    <div class="links"><a href="https://github.com/ekanshgupta2001/Frontier">Frontier on GitHub</a></div>
+    <div id="lab">
+      <h3>Try it: how sure is the model that a student knows this concept?</h3>
+      <output id="pct" for="yes no">69%</output>
+      <svg id="plot" role="img" aria-label="Estimated mastery after each answer"></svg>
+      <div class="keys"><button id="yes" class="first" type="button">Right answer</button><button id="no" type="button">Wrong answer</button><button id="again" type="button">Start over</button></div>
+      <p id="say" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+#fall{height:480vh;padding:0}
+#awards{padding-top:10vh}
+#awards ul+h2{margin-top:9vh}#awards ul{margin-top:26px;border-top:1.5px solid var(--gleam)}
+#awards li{padding:15px 0;border-bottom:1px solid #f1eeea40}
+#awards b{display:block;font-size:20px;font-weight:600}
+#awards span{color:var(--dim)}
+#contact{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:0}
+#contact p{margin-top:18px;font-size:clamp(18px,1.4vw,21px)}
+#contact .links a{font-size:clamp(19px,1.7vw,24px);color:var(--gleam)}
+footer{margin-top:13vh;padding:20px 0 26px;font-size:15px;color:var(--dim);max-width:900px}
+</style>
+
+<style>
+#mind{padding:16vh var(--gut) 14vh}
+#mind .row{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:clamp(20px,3vw,56px);align-items:center}
+#mind h2{font-size:clamp(32px,3vw,44px)}
+#mind .row p{margin-top:16px}
+#view{position:relative;height:min(76vh,720px);margin-right:calc(var(--gut)*-1)}
+#view canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+#pad{display:block;width:100%;max-width:250px;aspect-ratio:1;margin-top:22px;border:1.5px solid var(--pale);border-radius:4px;background:#0b0a0c;touch-action:none;cursor:crosshair}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.try button{min-width:44px;min-height:44px;padding:0 14px}
+#read{margin-top:18px;font-size:22px;font-weight:600;line-height:1.3;min-height:2.6em}
+#read b{color:var(--leaf);font-size:44px;line-height:1;margin:0 .1em;vertical-align:-.12em}
+.key{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:20px}
+.key span::before{content:"";display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:9px;vertical-align:middle;background:var(--k)}
+#mind small{display:block;margin-top:18px;font-size:15px;color:var(--dim);max-width:62ch}
+</style>
+<section id="mind" class="night" data-f="510 515" data-key="514" data-dusk="full">
+  <div class="row">
+    <div class="say">
+      <h2>The last one is real</h2>
+      <p>The light ends in a network small enough to see whole. Draw a digit. A neural network running in this page will read it, and you can follow the signal through every layer.</p>
+      <canvas id="pad" width="280" height="280" role="img" aria-label="Drawing pad for a digit. The number buttons below load an example instead."></canvas>
+      <div class="try" id="picks"></div>
+      <p id="read" aria-live="polite"></p>
+    </div>
+    <div id="view"><canvas id="brain" role="img" aria-label="Three-dimensional view of the network's four layers, lit by the digit being read"></canvas></div>
+  </div>
+  <div class="key"><span style="--k:var(--sea)">Pushes the next neuron up</span><span style="--k:var(--rose)">Pushes it down</span><span style="--k:var(--leaf)">The answer</span></div>
+  <small id="spec"></small>
+</section>
+
+
+<section id="awards" class="night" data-f="534 544" data-key="539" data-dusk>
+  <div class="copy">
+    <h2>Experience</h2>
+    <ul>
+      <li><b>SMART Technologies, internship</b><span>With the team behind Vespra, a physics simulator that teaches kinematics to high school students. It has shipped and is in use.</span></li>
+      <li><b>RealEstAI and FixAI, internships</b><span>The security side of two start-ups: database design and encryption</span></li>
+      <li><b>FTC Team 25702, software lead</b><span>A five-team, 40-member program. I also mentor programmers on the other four teams.</span></li>
+      <li><b>SHAD, team captain</b><span>Terraform, a project that turns textile waste into mulch</span></li>
+    </ul>
+    <h2>Recognition</h2>
+    <ul>
+      <li><b>FIRST Dean’s List nominee</b><span>FIRST Tech Challenge, two years running</span></li>
+      <li><b>City of Calgary Accessibility Award</b><span>MediDonate, mobility and transportation access, 2026</span></li>
+      <li><b>Computer Science Student of the Year</b><span>Rundle College</span></li>
+      <li><b>Best Unique Value Proposition and Best MVP</b><span>SHAD, team project Terraform</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact" class="night" data-f="562 572" data-key="570" data-dusk="thin">
+  <div class="copy">
+    <h2>If you’re building something hard, I’d like to hear about it</h2>
+    <p>I’m looking for opportunities in machine learning and applied AI: research assistance, internships, or teams that will let a high school student do real engineering.</p>
+    <div class="links"><a href="mailto:ekagupta2001@gmail.com">ekagupta2001@gmail.com</a><a href="https://github.com/ekanshgupta2001">GitHub</a></div>
+  </div>
+  <footer>The laptop, board and chip were modelled and rendered in Blender, in a room furnished with a few scanned objects from Poly Haven. The five large networks are drawn from the projects themselves. The one that reads digits is a real, trained network.</footer>
+</section>
+</main>
+
+<style>
+@media (max-aspect-ratio:1/1),(max-width:760px){
+  section{padding:56svh 0 0}
+  .copy,#top .copy,#about .copy,#more .copy,#contact .copy{width:auto;padding:34px var(--gut) 44px;background:var(--tint,var(--mask))}
+  #mind{padding:64px var(--gut) 72px;background:#0b0a0cf0}#mind .row{grid-template-columns:minmax(0,1fr)}#view{height:74vw;min-height:250px;margin:0 calc(var(--gut)*-1)}#fall{height:290svh}main>#work{margin-top:170svh}main>#fall{margin-top:55svh}main>#more{margin-top:110svh}main>.net+.net{margin-top:150svh}main>#more+#elders{margin-top:85svh}main>#awards{margin-top:70svh}main>#mind{margin-top:170svh}
+  .night .copy,#more .copy,#contact .copy,#about .copy{background:var(--night)}.net{min-height:0}.net .copy{position:static}
+  #top{height:150svh;padding-top:62px}#top .copy{background:linear-gradient(#08090cc9 0,#08090cc0 72%,#08090c00);padding-top:18px;margin-top:-62px;padding-top:80px;padding-bottom:70px}
+  #shade,#dusk{display:none}
+  #tags span{font-size:14px}#tags .goal{font-size:16px}
+  main>section+section{margin-top:34svh}
+  #contact{padding-top:60svh;display:block}
+  footer{margin:0;max-width:none;padding:10px var(--gut) 92px;background:var(--night)}
+  .top{gap:18px;padding-block:8px;font-size:16px}
+}
+@media (max-height:520px){#top .copy{width:62%}}
+</style>
+<script>
+{
+const $=i=>document.getElementById(i);
+// ---- Bayesian knowledge tracing, with the same rule and defaults R-Tracker uses (js/bkt.js)
+const INIT=.3,LEARN=.2,SLIP=.1,GUESS=.25,DONE=.95;let hist;
+const upd=(p,ok)=>{const q=ok?p*(1-SLIP)/(p*(1-SLIP)+(1-p)*GUESS):p*SLIP/(p*SLIP+(1-p)*(1-GUESS));return q+(1-q)*LEARN};
+function plot(){
+  const s=$('plot'),W=s.clientWidth,H=150,h=hist.slice(-12),n=Math.max(7,h.length),x=i=>8+i*(W-16)/(n-1),y=p=>H-8-p*(H-16);
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  s.innerHTML=`<line x1="0" x2="${W}" y1="${y(DONE)}" y2="${y(DONE)}" stroke="#f1eeea" stroke-opacity=".55" stroke-dasharray="3 5"/><text x="${W}" y="${y(DONE)+20}" text-anchor="end">95% sure</text><line x1="0" x2="${W}" y1="${H-1}" y2="${H-1}" stroke="#f1eeea" stroke-opacity=".3"/><polyline fill="none" stroke="#eec07a" stroke-width="2.5" points="${h.map((d,i)=>x(i)+','+y(d.p)).join(' ')}"/>`+h.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d.p)}" r="6" stroke="${d.ok===false?'#ff5470':d.ok?'#4fd39a':'#eec07a'}" stroke-width="2.5" fill="${d.ok===false?'#0b0a0c':d.ok?'#4fd39a':'#eec07a'}"/>`).join('');
+  const p=hist.at(-1).p;$('pct').textContent=(p>.99?'>99':Math.round(p*100))+'%';return p;
+}
+const words={start:'Before any answers, the model starts at 30%. Green dots are right answers, hollow red dots are wrong ones.',yes:'A right answer raises the estimate, but not to 100%: it could have been a guess.',no:'A wrong answer lowers the estimate without erasing it: it could have been a slip.',done:'Now it’s nearly certain. One wrong answer would lower the estimate, not erase it.'};
+function answer(ok){hist.push({p:upd(hist.at(-1).p,ok),ok});const p=plot();$('say').textContent=ok&&p>=DONE?words.done:ok?words.yes:words.no}
+const reset=()=>{hist=[{p:INIT}]};
+$('yes').onclick=()=>answer(true);$('no').onclick=()=>answer(false);$('again').onclick=()=>{reset();plot();$('say').textContent=words.start};
+reset();hist.push({p:upd(INIT,true),ok:true});plot();$('say').textContent=words.yes;
+const po=new ResizeObserver(plot);po.observe($('plot'));
+// ---- the digit network and its 3D library load straight after the page, so nothing has to be prepared mid-scroll
+const add=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.body.append(s)});
+addEventListener('load',async()=>{try{await Promise.all([add('three.min.js'),add('net.js')]);await add('network.js')}catch{$('read').textContent='The network could not load. Reload the page to try again.'}});
+}
+</script>
+<script src="mind.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
